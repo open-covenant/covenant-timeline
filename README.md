@@ -26,6 +26,7 @@ model-facing surface cannot write to the record.
 [Use the library](#use-the-temporal-api) ·
 [Integrate a model](./docs/model-interface.md) ·
 [Review model results](./docs/model-evaluation.md) ·
+[Read the temporal-coordination research program](./docs/temporal-presence-research.md) ·
 [Review supported claims](./docs/claim-ledger.md)
 
 ## See a correction survive replay
@@ -139,6 +140,27 @@ Explore the
 Timeline is designed first for agent runs that cross sessions and must absorb
 late or corrected evidence without losing the state that informed earlier
 decisions.
+
+## Research: temporal coordination across interaction
+
+A person asks an agent to follow up tomorrow. The next exchange may happen
+seconds later, after the deadline, or months later. The words alone do not tell
+the agent what changed during the gap, which commitments remain open, or
+whether speaking now would help.
+
+Timeline is investigating a model architecture for coordination across live
+conversation, silence, sessions, deadlines, and long-term interaction history.
+The proposed architecture would couple persistent temporal state into multiple
+layers of an open-weight model, checkpoint it through a model-bound runtime, and
+jointly train its state dynamics with content, action, and next-wake timing. Its
+benchmark will compare that design against timestamps, narrative memory, the
+current Timeline kernel, proactive schedulers, and graph-matched recurrent and
+continuous-time controllers.
+
+The [research program](./docs/temporal-presence-research.md) defines the
+scientific rationale, prior art, causal tests, privacy boundary, and predeclared
+research gates. It is a hypothesis, not a product capability or benchmark
+result.
 
 ## Connect an agent to the source-built MCP server
 

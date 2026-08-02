@@ -137,6 +137,19 @@ external kernel is withheld. That requires open-weight experiments, controlled
 ablations, and held-out evaluation. Current product claims stop at
 tool-integrated reasoning.
 
+Recent work shows that models can learn elapsed time directly. Thinking
+Machines' [Interaction Models](https://thinkingmachines.ai/blog/interaction-models/)
+train on time-aligned micro-turns so silence, overlap, interruption, and elapsed
+time enter model context. Timeline's research target is the longer horizon:
+whether jointly trained, coupled multi-scale state can improve coordination
+across live interaction, silent gaps, activities, commitments, and long-term
+interaction history.
+
+The [cross-scale temporal coordination research program](./temporal-presence-research.md)
+defines that hypothesis, a dated prior-art scan, capacity-matched baselines,
+causal interventions, and research gates. It is separate from the current
+product contract and does not reinterpret the failed v1 or v2 gates.
+
 Temporal graphs, interval algebra, constraint solvers, bitemporal data, and
 neuro-symbolic reasoning are established fields. The substrate builds on
 [Allen interval relations](https://doi.org/10.1145/182.358434),

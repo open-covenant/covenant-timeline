@@ -4,7 +4,9 @@ Timeline provides deterministic temporal projection, replay, and proof
 verification for long-running systems. Its preregistered model evaluation did
 not support a standalone model-memory product. This roadmap now prioritizes
 kernel adoption inside Covenant or independent systems, operational value, and
-protocol portability.
+protocol portability. A separate research track tests whether learned,
+cross-scale temporal state can improve how models coordinate with people across
+silence, sessions, and commitments.
 
 Release history belongs in the [changelog](./CHANGELOG.md). This document
 records the evidence required before the project can make broader claims.
@@ -179,6 +181,26 @@ Reconsidering a standalone model product requires a new, separately
 preregistered hypothesis and benchmark. The v1 corpus, thresholds, and decision
 will not be retuned or reinterpreted.
 
+## Model research: cross-scale temporal coordination
+
+The failed v1 and v2 gates tested temporal extraction and rolling structured
+state. They did not test whether jointly trained, coupled multi-scale model
+state can improve coordination across live interaction, silent gaps, restarts,
+commitments, and long-term interaction history.
+
+The [cross-scale temporal coordination research program](./docs/temporal-presence-research.md)
+defines that separate hypothesis and its prior-art search. Work starts with
+formative human labels and a frozen counterfactual benchmark, not a new model or
+schema.
+
+The critical baselines are capacity-matched recurrent and continuous-time
+controllers with the same policy-layer access, state bandwidth, and gradient
+rights. The cross-scale mechanism is supported only if it beats those systems
+and survives causal state interventions, band non-collapse and selectivity
+tests, held-out generators and duration ranges, process restarts, privacy
+review, and the predeclared research gates. This track does not reopen the
+standalone adoption gate or change the earlier negative results.
+
 ## Work justified by evidence
 
 Follow-on work is driven by observed needs:
@@ -189,8 +211,9 @@ Follow-on work is driven by observed needs:
 - integration friction determines MCP ergonomics and storage limits;
 - pilot evidence determines calendar, civil-time, and operational features;
 - interoperability failures determine specification and conformance changes;
-  and
-- real upgrade experience determines migration tooling.
+- real upgrade experience determines migration tooling; and
+- the temporal-coordination benchmark determines whether model architecture
+  work is justified.
 
 No new protocol surface or governance layer is added until one of these needs
 requires it. Any future beta proposal must define its product claim, evidence

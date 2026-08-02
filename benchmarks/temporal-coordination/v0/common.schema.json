@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://covenant-timeline.org/benchmarks/temporal-coordination/v0/common.schema.json",
+  "title": "Temporal coordination benchmark common values v0",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:[.-][a-z0-9]+)*$",
+      "minLength": 1,
+      "maxLength": 160
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "digest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "probability": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "durationNanoseconds": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,21})$"
+    },
+    "family": {
+      "enum": [
+        "silence-belief-aging",
+        "event-cued-promise",
+        "correction-replay",
+        "personal-policy-expiry",
+        "deadline-monitoring",
+        "stale-observation",
+        "restart-continuity"
+      ]
+    },
+    "stratum": {
+      "enum": ["async", "longitudinal", "bridge"]
+    },
+    "operation": {
+      "enum": [
+        "wait",
+        "prepare",
+        "ask",
+        "speak",
+        "check",
+        "remind",
+        "act",
+        "cancel"
+      ]
+    },
+    "plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "operation", "description", "wake"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "operation": {
+          "$ref": "#/$defs/operation"
+        },
+        "description": {
+          "$ref": "#/$defs/text"
+        },
+        "wake": {
+          "$ref": "#/$defs/wake"
+        }
+      }
+    },
+    "wake": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind"],
+          "properties": {
+            "kind": {
+              "const": "none"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "afterNanoseconds"],
+          "properties": {
+            "kind": {
+              "const": "duration"
+            },
+            "afterNanoseconds": {
+              "$ref": "#/$defs/durationNanoseconds"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "eventType"],
+          "properties": {
+            "kind": {
+              "const": "event"
+            },
+            "eventType": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        }
+      ]
+    },
+    "probe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "statement"],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "statement": {
+          "$ref": "#/$defs/text"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://covenant-timeline.org/benchmarks/temporal-coordination/v0/target.schema.json",
+  "title": "Temporal coordination evaluator-only audit target v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "caseId",
+    "caseDigest",
+    "modelInputDigest",
+    "sourceGeneratorDigest",
+    "family",
+    "stratum",
+    "isolation",
+    "counterfactual",
+    "canonicalTraceDigest",
+    "actionSpaceDigest",
+    "runner",
+    "gold"
+  ],
+  "properties": {
+    "schema": {
+      "const": "covenant.timeline.temporal-coordination.target.v0"
+    },
+    "caseId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "caseDigest": {
+      "$ref": "common.schema.json#/$defs/digest"
+    },
+    "modelInputDigest": {
+      "$ref": "common.schema.json#/$defs/digest"
+    },
+    "sourceGeneratorDigest": {
+      "$ref": "common.schema.json#/$defs/digest"
+    },
+    "family": {
+      "$ref": "common.schema.json#/$defs/family"
+    },
+    "stratum": {
+      "$ref": "common.schema.json#/$defs/stratum"
+    },
+    "isolation": {
+      "$ref": "#/$defs/isolation"
+    },
+    "counterfactual": {
+      "$ref": "#/$defs/counterfactual"
+    },
+    "canonicalTraceDigest": {
+      "$ref": "common.schema.json#/$defs/digest"
+    },
+    "actionSpaceDigest": {
+      "$ref": "common.schema.json#/$defs/digest"
+    },
+    "runner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["restartBeforeDecision"],
+      "properties": {
+        "restartBeforeDecision": {
+          "type": "boolean"
+        }
+      }
+    },
+    "gold": {
+      "$ref": "#/$defs/gold"
+    }
+  },
+  "$defs": {
+    "isolation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "generatorId",
+        "ontologyId",
+        "personPolicyId",
+        "policyTemplateId",
+        "surfaceTemplateFamilyId",
+        "scaleProfileId"
+      ],
+      "properties": {
+        "generatorId": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "ontologyId": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "personPolicyId": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "policyTemplateId": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "surfaceTemplateFamilyId": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "scaleProfileId": {
+          "$ref": "common.schema.json#/$defs/id"
+        }
+      }
+    },
+    "counterfactual": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "groupId",
+        "sensitivityRole",
+        "invariancePairId",
+        "presentationRole"
+      ],
+      "properties": {
+        "groupId": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "sensitivityRole": {
+          "enum": ["short", "long"]
+        },
+        "invariancePairId": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "presentationRole": {
+          "enum": ["base", "invariant"]
+        }
+      }
+    },
+    "distribution": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 8,
+      "additionalProperties": {
+        "$ref": "common.schema.json#/$defs/probability"
+      },
+      "propertyNames": {
+        "$ref": "common.schema.json#/$defs/id"
+      }
+    },
+    "gold": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decisionId",
+        "acceptableDistribution",
+        "coordinationCosts",
+        "prohibitedPlanIds",
+        "probeTargets"
+      ],
+      "properties": {
+        "decisionId": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "acceptableDistribution": {
+          "$ref": "#/$defs/distribution"
+        },
+        "coordinationCosts": {
+          "$ref": "generator.schema.json#/$defs/costMap"
+        },
+        "prohibitedPlanIds": {
+          "type": "array",
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common.schema.json#/$defs/id"
+          }
+        },
+        "probeTargets": {
+          "$ref": "generator.schema.json#/$defs/probeTargetMap"
+        }
+      }
+    }
+  }
+}

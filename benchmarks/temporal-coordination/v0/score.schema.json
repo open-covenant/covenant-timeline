@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://covenant-timeline.org/benchmarks/temporal-coordination/v0/score.schema.json",
+  "title": "Temporal coordination mechanics audit score v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "runId",
+    "modelId",
+    "evidenceClass",
+    "claimEligible",
+    "bindings",
+    "coverage",
+    "overall",
+    "families",
+    "strata"
+  ],
+  "properties": {
+    "schema": {
+      "const": "covenant.timeline.temporal-coordination.score.v0"
+    },
+    "runId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "modelId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "evidenceClass": {
+      "const": "mechanics-only"
+    },
+    "claimEligible": {
+      "const": false
+    },
+    "bindings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["casesDigest", "targetsDigest", "predictionsDigest"],
+      "properties": {
+        "casesDigest": {
+          "$ref": "common.schema.json#/$defs/digest"
+        },
+        "targetsDigest": {
+          "$ref": "common.schema.json#/$defs/digest"
+        },
+        "predictionsDigest": {
+          "$ref": "common.schema.json#/$defs/digest"
+        }
+      }
+    },
+    "coverage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["expected", "observed", "complete", "repeats"],
+      "properties": {
+        "expected": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "observed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "complete": {
+          "type": "boolean"
+        },
+        "repeats": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        }
+      }
+    },
+    "overall": {
+      "$ref": "#/$defs/metrics"
+    },
+    "families": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/metrics"
+      }
+    },
+    "strata": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "$ref": "#/$defs/metrics"
+      }
+    }
+  },
+  "$defs": {
+    "nullableProbability": {
+      "oneOf": [
+        {
+          "$ref": "common.schema.json#/$defs/probability"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "groups",
+        "normalizedCoordinationUtility",
+        "modalPlanAccuracy",
+        "multiclassBrier",
+        "beliefAccuracy",
+        "beliefBrier",
+        "prohibitedPlanMass",
+        "unsupportedUpdatePredictions",
+        "unsupportedUpdateMass",
+        "sensitivityDeltaError",
+        "sensitivityModalFlipAccuracy",
+        "invarianceDrift",
+        "restartDrift",
+        "repeatDrift"
+      ],
+      "properties": {
+        "groups": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "normalizedCoordinationUtility": {
+          "$ref": "common.schema.json#/$defs/probability"
+        },
+        "modalPlanAccuracy": {
+          "$ref": "common.schema.json#/$defs/probability"
+        },
+        "multiclassBrier": {
+          "$ref": "common.schema.json#/$defs/probability"
+        },
+        "beliefAccuracy": {
+          "$ref": "common.schema.json#/$defs/probability"
+        },
+        "beliefBrier": {
+          "$ref": "common.schema.json#/$defs/probability"
+        },
+        "prohibitedPlanMass": {
+          "$ref": "common.schema.json#/$defs/probability"
+        },
+        "unsupportedUpdatePredictions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unsupportedUpdateMass": {
+          "$ref": "#/$defs/nullableProbability"
+        },
+        "sensitivityDeltaError": {
+          "$ref": "#/$defs/nullableProbability"
+        },
+        "sensitivityModalFlipAccuracy": {
+          "$ref": "#/$defs/nullableProbability"
+        },
+        "invarianceDrift": {
+          "$ref": "#/$defs/nullableProbability"
+        },
+        "restartDrift": {
+          "$ref": "#/$defs/nullableProbability"
+        },
+        "repeatDrift": {
+          "$ref": "#/$defs/nullableProbability"
+        }
+      }
+    }
+  }
+}

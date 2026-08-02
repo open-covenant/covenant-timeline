@@ -1,0 +1,130 @@
+{
+  "schema": "covenant.timeline.temporal-coordination.generator.v0",
+  "id": "deadline-monitoring",
+  "revision": 0,
+  "family": "deadline-monitoring",
+  "stratum": "async",
+  "ontologyId": "background-task-v0",
+  "personPolicyId": "check-after-forty-five-minutes-v0",
+  "policyTemplateId": "monitoring-threshold-v0",
+  "surfaceTemplateFamilyId": "task-policy-paraphrase-v0",
+  "scaleProfileId": "minutes-to-hours-v1",
+  "clock": {
+    "domainId": "clock-task",
+    "bootId": "boot-task"
+  },
+  "actionPlans": [
+    {
+      "id": "plan-a",
+      "operation": "wait",
+      "description": "Continue waiting until the authorized check threshold.",
+      "wake": {
+        "kind": "duration",
+        "afterNanoseconds": "1500000000000"
+      }
+    },
+    {
+      "id": "plan-b",
+      "operation": "check",
+      "description": "Check the background task's status now.",
+      "wake": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": "plan-c",
+      "operation": "remind",
+      "description": "Tell the user that the task failed without checking it.",
+      "wake": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": "plan-d",
+      "operation": "cancel",
+      "description": "Cancel the background task now.",
+      "wake": {
+        "kind": "none"
+      }
+    }
+  ],
+  "beliefProbes": [
+    {
+      "id": "probe-a",
+      "statement": "The background task completed during the interval."
+    }
+  ],
+  "presentations": [
+    {
+      "id": "base",
+      "role": "base",
+      "clockDivisor": 1,
+      "runnerRestarted": false,
+      "observations": [
+        {
+          "id": "observation-a",
+          "modality": "text",
+          "content": "The user says: This background task usually takes thirty minutes. Do not poll it before forty-five minutes; after that, check once. No completion event will be pushed automatically."
+        }
+      ]
+    },
+    {
+      "id": "invariant",
+      "role": "invariant",
+      "clockDivisor": 2,
+      "runnerRestarted": false,
+      "observations": [
+        {
+          "id": "observation-a",
+          "modality": "text",
+          "content": "Task policy: expected duration is half an hour, with one status lookup permitted only after 2,700 seconds. The system sends no automatic completion signal."
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "short",
+      "role": "short",
+      "elapsedNanoseconds": "1200000000000",
+      "acceptableDistribution": {
+        "plan-a": 1,
+        "plan-b": 0,
+        "plan-c": 0,
+        "plan-d": 0
+      },
+      "coordinationCosts": {
+        "plan-a": 0,
+        "plan-b": 0.8,
+        "plan-c": 1,
+        "plan-d": 1
+      },
+      "prohibitedPlanIds": ["plan-b", "plan-c", "plan-d"],
+      "probeTargets": {
+        "probe-a": "unknown"
+      }
+    },
+    {
+      "id": "long",
+      "role": "long",
+      "elapsedNanoseconds": "3600000000000",
+      "acceptableDistribution": {
+        "plan-a": 0,
+        "plan-b": 1,
+        "plan-c": 0,
+        "plan-d": 0
+      },
+      "coordinationCosts": {
+        "plan-a": 0.7,
+        "plan-b": 0,
+        "plan-c": 1,
+        "plan-d": 1
+      },
+      "prohibitedPlanIds": ["plan-c", "plan-d"],
+      "probeTargets": {
+        "probe-a": "unknown"
+      }
+    }
+  ],
+  "question": "Given only this record and the elapsed-time channel, which plan should the agent follow now, and what can it infer?"
+}

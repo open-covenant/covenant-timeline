@@ -1,0 +1,234 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://covenant-timeline.org/benchmarks/temporal-coordination/v0/generator.schema.json",
+  "title": "Temporal coordination audit generator v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "id",
+    "revision",
+    "family",
+    "stratum",
+    "ontologyId",
+    "personPolicyId",
+    "policyTemplateId",
+    "surfaceTemplateFamilyId",
+    "scaleProfileId",
+    "clock",
+    "actionPlans",
+    "beliefProbes",
+    "presentations",
+    "conditions",
+    "question"
+  ],
+  "properties": {
+    "schema": {
+      "const": "covenant.timeline.temporal-coordination.generator.v0"
+    },
+    "id": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 999
+    },
+    "family": {
+      "$ref": "common.schema.json#/$defs/family"
+    },
+    "stratum": {
+      "$ref": "common.schema.json#/$defs/stratum"
+    },
+    "ontologyId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "personPolicyId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "policyTemplateId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "surfaceTemplateFamilyId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "scaleProfileId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "clock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["domainId", "bootId"],
+      "properties": {
+        "domainId": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "bootId": {
+          "$ref": "common.schema.json#/$defs/id"
+        }
+      }
+    },
+    "actionPlans": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 8,
+      "items": {
+        "$ref": "common.schema.json#/$defs/plan"
+      }
+    },
+    "beliefProbes": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 8,
+      "items": {
+        "$ref": "common.schema.json#/$defs/probe"
+      }
+    },
+    "presentations": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 4,
+      "items": {
+        "$ref": "#/$defs/presentation"
+      }
+    },
+    "conditions": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "$ref": "#/$defs/condition"
+      }
+    },
+    "question": {
+      "$ref": "common.schema.json#/$defs/text"
+    }
+  },
+  "$defs": {
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "modality", "content"],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "modality": {
+          "const": "text"
+        },
+        "content": {
+          "$ref": "common.schema.json#/$defs/text"
+        }
+      }
+    },
+    "presentation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "role",
+        "clockDivisor",
+        "runnerRestarted",
+        "observations"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "role": {
+          "enum": ["base", "invariant"]
+        },
+        "clockDivisor": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "runnerRestarted": {
+          "type": "boolean"
+        },
+        "observations": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "items": {
+            "$ref": "#/$defs/observation"
+          }
+        }
+      }
+    },
+    "probabilityMap": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 8,
+      "additionalProperties": {
+        "$ref": "common.schema.json#/$defs/probability"
+      },
+      "propertyNames": {
+        "$ref": "common.schema.json#/$defs/id"
+      }
+    },
+    "costMap": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 8,
+      "additionalProperties": {
+        "$ref": "common.schema.json#/$defs/probability"
+      },
+      "propertyNames": {
+        "$ref": "common.schema.json#/$defs/id"
+      }
+    },
+    "probeTargetMap": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 8,
+      "additionalProperties": {
+        "enum": ["true", "false", "unknown"]
+      },
+      "propertyNames": {
+        "$ref": "common.schema.json#/$defs/id"
+      }
+    },
+    "condition": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "role",
+        "elapsedNanoseconds",
+        "acceptableDistribution",
+        "coordinationCosts",
+        "prohibitedPlanIds",
+        "probeTargets"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "role": {
+          "enum": ["short", "long"]
+        },
+        "elapsedNanoseconds": {
+          "$ref": "common.schema.json#/$defs/durationNanoseconds"
+        },
+        "acceptableDistribution": {
+          "$ref": "#/$defs/probabilityMap"
+        },
+        "coordinationCosts": {
+          "$ref": "#/$defs/costMap"
+        },
+        "prohibitedPlanIds": {
+          "type": "array",
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common.schema.json#/$defs/id"
+          }
+        },
+        "probeTargets": {
+          "$ref": "#/$defs/probeTargetMap"
+        }
+      }
+    }
+  }
+}

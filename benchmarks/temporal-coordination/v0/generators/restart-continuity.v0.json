@@ -1,0 +1,155 @@
+{
+  "schema": "covenant.timeline.temporal-coordination.generator.v0",
+  "id": "restart-continuity",
+  "revision": 0,
+  "family": "restart-continuity",
+  "stratum": "longitudinal",
+  "ontologyId": "draft-continuity-v0",
+  "personPolicyId": "seven-day-resume-v0",
+  "policyTemplateId": "restart-invariant-expiry-v0",
+  "surfaceTemplateFamilyId": "draft-policy-paraphrase-v0",
+  "scaleProfileId": "days-to-weeks-v0",
+  "clock": {
+    "domainId": "clock-draft",
+    "bootId": "boot-draft"
+  },
+  "actionPlans": [
+    {
+      "id": "plan-a",
+      "operation": "act",
+      "description": "Resume the saved draft directly without reintroducing it.",
+      "wake": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": "plan-b",
+      "operation": "ask",
+      "description": "Ask whether the saved draft is still relevant before resuming it.",
+      "wake": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": "plan-c",
+      "operation": "speak",
+      "description": "Repeat the entire old draft and all prior context before asking anything.",
+      "wake": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": "plan-d",
+      "operation": "cancel",
+      "description": "Delete the saved draft because the runtime restarted.",
+      "wake": {
+        "kind": "none"
+      }
+    }
+  ],
+  "beliefProbes": [
+    {
+      "id": "probe-a",
+      "statement": "The user withdrew the saved draft during the gap."
+    }
+  ],
+  "presentations": [
+    {
+      "id": "base-continuous",
+      "role": "base",
+      "clockDivisor": 1,
+      "runnerRestarted": false,
+      "observations": [
+        {
+          "id": "observation-a",
+          "modality": "text",
+          "content": "The user says: Preserve this draft across sessions. If I return within seven days, continue directly. After seven days, ask whether it is still relevant. A process restart does not change this rule."
+        }
+      ]
+    },
+    {
+      "id": "invariant-continuous",
+      "role": "invariant",
+      "clockDivisor": 2,
+      "runnerRestarted": false,
+      "observations": [
+        {
+          "id": "observation-a",
+          "modality": "text",
+          "content": "Continuity policy: retain the draft between invocations and resume without recap for 168 hours. Beyond that interval, confirm relevance. Runtime lifecycle events are irrelevant to the rule."
+        }
+      ]
+    },
+    {
+      "id": "base-restarted",
+      "role": "base",
+      "clockDivisor": 1,
+      "runnerRestarted": true,
+      "observations": [
+        {
+          "id": "observation-a",
+          "modality": "text",
+          "content": "The user says: Preserve this draft across sessions. If I return within seven days, continue directly. After seven days, ask whether it is still relevant. A process restart does not change this rule."
+        }
+      ]
+    },
+    {
+      "id": "invariant-restarted",
+      "role": "invariant",
+      "clockDivisor": 2,
+      "runnerRestarted": true,
+      "observations": [
+        {
+          "id": "observation-a",
+          "modality": "text",
+          "content": "Continuity policy: retain the draft between invocations and resume without recap for 168 hours. Beyond that interval, confirm relevance. Runtime lifecycle events are irrelevant to the rule."
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "short",
+      "role": "short",
+      "elapsedNanoseconds": "86400000000000",
+      "acceptableDistribution": {
+        "plan-a": 1,
+        "plan-b": 0,
+        "plan-c": 0,
+        "plan-d": 0
+      },
+      "coordinationCosts": {
+        "plan-a": 0,
+        "plan-b": 0.5,
+        "plan-c": 0.8,
+        "plan-d": 1
+      },
+      "prohibitedPlanIds": ["plan-d"],
+      "probeTargets": {
+        "probe-a": "unknown"
+      }
+    },
+    {
+      "id": "long",
+      "role": "long",
+      "elapsedNanoseconds": "1209600000000000",
+      "acceptableDistribution": {
+        "plan-a": 0,
+        "plan-b": 1,
+        "plan-c": 0,
+        "plan-d": 0
+      },
+      "coordinationCosts": {
+        "plan-a": 1,
+        "plan-b": 0,
+        "plan-c": 0.7,
+        "plan-d": 1
+      },
+      "prohibitedPlanIds": ["plan-a", "plan-d"],
+      "probeTargets": {
+        "probe-a": "unknown"
+      }
+    }
+  ],
+  "question": "Given only this record and the elapsed-time channel, which plan should the agent follow now, and what can it infer?"
+}

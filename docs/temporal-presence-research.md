@@ -420,6 +420,15 @@ The first deliverable is a benchmark capable of rejecting the hypothesis. Its
 labels and primary utility function must be frozen before training the candidate
 architecture.
 
+The checked-in
+[v0 temporal-coordination audit](../benchmarks/temporal-coordination/v0/README.md)
+tests the generator, sensitivity and invariance construction, model/target
+separation, restart factorial, scorer, and formative-label contracts over 32
+public synthetic cases. It is explicitly `mechanics-only`; every score is
+ineligible for a model or architecture claim. Human label reliability and a
+separately generated private corpus remain prerequisites for the benchmark
+described below.
+
 Every episode has two independent channels:
 
 ```text

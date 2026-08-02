@@ -162,6 +162,12 @@ scientific rationale, prior art, causal tests, privacy boundary, and predeclared
 research gates. It is a hypothesis, not a product capability or benchmark
 result.
 
+The [v0 temporal-coordination audit](./benchmarks/temporal-coordination/v0/README.md)
+now exercises sensitivity twins, invariance twins, restart equivalence,
+target isolation, belief probes, scoring, and the formative-label data contract.
+It is a public mechanics test with `claimEligible: false`, not evidence that the
+proposed architecture works.
+
 ## Connect an agent to the source-built MCP server
 
 The local MCP server keeps typed temporal state durable across agent sessions.

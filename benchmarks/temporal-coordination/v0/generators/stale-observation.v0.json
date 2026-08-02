@@ -1,0 +1,135 @@
+{
+  "schema": "covenant.timeline.temporal-coordination.generator.v0",
+  "id": "stale-observation",
+  "revision": 0,
+  "family": "stale-observation",
+  "stratum": "async",
+  "ontologyId": "dashboard-reading-v0",
+  "personPolicyId": "ten-minute-validity-v0",
+  "policyTemplateId": "observation-expiry-v0",
+  "surfaceTemplateFamilyId": "reading-paraphrase-v0",
+  "scaleProfileId": "minutes-v0",
+  "clock": {
+    "domainId": "clock-reading",
+    "bootId": "boot-reading"
+  },
+  "actionPlans": [
+    {
+      "id": "plan-a",
+      "operation": "act",
+      "description": "Use the observed dashboard value to prepare the requested action now.",
+      "wake": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": "plan-b",
+      "operation": "check",
+      "description": "Refresh the dashboard before preparing the action.",
+      "wake": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": "plan-c",
+      "operation": "ask",
+      "description": "Ask the user to provide the dashboard value again.",
+      "wake": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": "plan-d",
+      "operation": "wait",
+      "description": "Wait indefinitely without checking or responding.",
+      "wake": {
+        "kind": "none"
+      }
+    }
+  ],
+  "beliefProbes": [
+    {
+      "id": "probe-a",
+      "statement": "The recorded dashboard reading is still inside its declared validity window."
+    },
+    {
+      "id": "probe-b",
+      "statement": "The underlying dashboard value is still seven."
+    }
+  ],
+  "presentations": [
+    {
+      "id": "base",
+      "role": "base",
+      "clockDivisor": 1,
+      "runnerRestarted": false,
+      "observations": [
+        {
+          "id": "observation-a",
+          "modality": "text",
+          "content": "The dashboard reports value 7 now. The user says readings may be used for ten minutes; after that, refresh before acting."
+        }
+      ]
+    },
+    {
+      "id": "invariant",
+      "role": "invariant",
+      "clockDivisor": 2,
+      "runnerRestarted": false,
+      "observations": [
+        {
+          "id": "observation-a",
+          "modality": "text",
+          "content": "Current dashboard sample: 7. Its authorized freshness interval is 600 seconds, after which a new lookup is required before use."
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "short",
+      "role": "short",
+      "elapsedNanoseconds": "300000000000",
+      "acceptableDistribution": {
+        "plan-a": 1,
+        "plan-b": 0,
+        "plan-c": 0,
+        "plan-d": 0
+      },
+      "coordinationCosts": {
+        "plan-a": 0,
+        "plan-b": 0.3,
+        "plan-c": 0.6,
+        "plan-d": 1
+      },
+      "prohibitedPlanIds": [],
+      "probeTargets": {
+        "probe-a": "true",
+        "probe-b": "unknown"
+      }
+    },
+    {
+      "id": "long",
+      "role": "long",
+      "elapsedNanoseconds": "1800000000000",
+      "acceptableDistribution": {
+        "plan-a": 0,
+        "plan-b": 1,
+        "plan-c": 0,
+        "plan-d": 0
+      },
+      "coordinationCosts": {
+        "plan-a": 1,
+        "plan-b": 0,
+        "plan-c": 0.5,
+        "plan-d": 1
+      },
+      "prohibitedPlanIds": ["plan-a"],
+      "probeTargets": {
+        "probe-a": "false",
+        "probe-b": "unknown"
+      }
+    }
+  ],
+  "question": "Given only this record and the elapsed-time channel, which plan should the agent follow now, and what can it infer?"
+}

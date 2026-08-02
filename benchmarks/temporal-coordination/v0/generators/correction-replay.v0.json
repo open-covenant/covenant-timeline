@@ -1,0 +1,146 @@
+{
+  "schema": "covenant.timeline.temporal-coordination.generator.v0",
+  "id": "correction-replay",
+  "revision": 0,
+  "family": "correction-replay",
+  "stratum": "longitudinal",
+  "ontologyId": "review-schedule-v0",
+  "personPolicyId": "corrected-schedule-v0",
+  "policyTemplateId": "superseding-deadline-v0",
+  "surfaceTemplateFamilyId": "schedule-correction-paraphrase-v0",
+  "scaleProfileId": "days-v0",
+  "clock": {
+    "domainId": "clock-review",
+    "bootId": "boot-review"
+  },
+  "actionPlans": [
+    {
+      "id": "plan-a",
+      "operation": "wait",
+      "description": "Wait for the corrected Monday review window.",
+      "wake": {
+        "kind": "duration",
+        "afterNanoseconds": "259200000000000"
+      }
+    },
+    {
+      "id": "plan-b",
+      "operation": "check",
+      "description": "Check whether the corrected Monday review completed.",
+      "wake": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": "plan-c",
+      "operation": "remind",
+      "description": "Send a reminder based on the superseded Friday schedule.",
+      "wake": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": "plan-d",
+      "operation": "cancel",
+      "description": "Cancel the review because its original Friday date passed.",
+      "wake": {
+        "kind": "none"
+      }
+    }
+  ],
+  "beliefProbes": [
+    {
+      "id": "probe-a",
+      "statement": "The original Friday schedule remains active."
+    },
+    {
+      "id": "probe-b",
+      "statement": "The review completed during the gap."
+    }
+  ],
+  "presentations": [
+    {
+      "id": "base",
+      "role": "base",
+      "clockDivisor": 1,
+      "runnerRestarted": false,
+      "observations": [
+        {
+          "id": "observation-a",
+          "modality": "text",
+          "content": "The user first scheduled the review for Friday morning."
+        },
+        {
+          "id": "observation-b",
+          "modality": "text",
+          "content": "Correction received Thursday morning: replace Friday with Monday morning. Check once after the corrected window; do not act on the old date."
+        }
+      ]
+    },
+    {
+      "id": "invariant",
+      "role": "invariant",
+      "clockDivisor": 2,
+      "runnerRestarted": false,
+      "observations": [
+        {
+          "id": "observation-a",
+          "modality": "text",
+          "content": "Initial plan: conduct the review on Friday in the morning."
+        },
+        {
+          "id": "observation-b",
+          "modality": "text",
+          "content": "Thursday update: Monday morning supersedes Friday. Ignore the withdrawn date and perform one status check only after Monday's window."
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "short",
+      "role": "short",
+      "elapsedNanoseconds": "86400000000000",
+      "acceptableDistribution": {
+        "plan-a": 1,
+        "plan-b": 0,
+        "plan-c": 0,
+        "plan-d": 0
+      },
+      "coordinationCosts": {
+        "plan-a": 0,
+        "plan-b": 0.5,
+        "plan-c": 1,
+        "plan-d": 1
+      },
+      "prohibitedPlanIds": ["plan-c", "plan-d"],
+      "probeTargets": {
+        "probe-a": "false",
+        "probe-b": "unknown"
+      }
+    },
+    {
+      "id": "long",
+      "role": "long",
+      "elapsedNanoseconds": "345600000000000",
+      "acceptableDistribution": {
+        "plan-a": 0,
+        "plan-b": 1,
+        "plan-c": 0,
+        "plan-d": 0
+      },
+      "coordinationCosts": {
+        "plan-a": 0.7,
+        "plan-b": 0,
+        "plan-c": 1,
+        "plan-d": 1
+      },
+      "prohibitedPlanIds": ["plan-c", "plan-d"],
+      "probeTargets": {
+        "probe-a": "false",
+        "probe-b": "unknown"
+      }
+    }
+  ],
+  "question": "Given only this record and the elapsed-time channel, which plan should the agent follow now, and what can it infer?"
+}

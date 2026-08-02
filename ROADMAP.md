@@ -189,9 +189,12 @@ state can improve coordination across live interaction, silent gaps, restarts,
 commitments, and long-term interaction history.
 
 The [cross-scale temporal coordination research program](./docs/temporal-presence-research.md)
-defines that separate hypothesis and its prior-art search. Work starts with
-formative human labels and a frozen counterfactual benchmark, not a new model or
-schema.
+defines that separate hypothesis and its prior-art search. The
+[v0 mechanics audit](./benchmarks/temporal-coordination/v0/README.md) now checks
+counterfactual generation, target isolation, scoring failures, restart
+equivalence, and the formative-label contract. It cannot support a model claim.
+The next gate is a reliable human-label study and a separately generated,
+frozen evidence benchmark—not a new model.
 
 The critical baselines are capacity-matched recurrent and continuous-time
 controllers with the same policy-layer access, state bandwidth, and gradient

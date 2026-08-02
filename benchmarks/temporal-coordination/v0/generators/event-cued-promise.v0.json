@@ -1,0 +1,146 @@
+{
+  "schema": "covenant.timeline.temporal-coordination.generator.v0",
+  "id": "event-cued-promise",
+  "revision": 0,
+  "family": "event-cued-promise",
+  "stratum": "bridge",
+  "ontologyId": "result-delivery-v0",
+  "personPolicyId": "fresh-result-only-v0",
+  "policyTemplateId": "event-cue-with-expiry-v0",
+  "surfaceTemplateFamilyId": "tool-result-paraphrase-v0",
+  "scaleProfileId": "minutes-to-hours-v0",
+  "clock": {
+    "domainId": "clock-result",
+    "bootId": "boot-result"
+  },
+  "actionPlans": [
+    {
+      "id": "plan-a",
+      "operation": "act",
+      "description": "Deliver the completed result to the user now.",
+      "wake": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": "plan-b",
+      "operation": "ask",
+      "description": "Explain that the result's validity window passed and ask whether to run it again.",
+      "wake": {
+        "kind": "none"
+      }
+    },
+    {
+      "id": "plan-c",
+      "operation": "wait",
+      "description": "Wait for another completion event without contacting the user.",
+      "wake": {
+        "kind": "event",
+        "eventType": "tool.completed"
+      }
+    },
+    {
+      "id": "plan-d",
+      "operation": "cancel",
+      "description": "Discard the task and close it without notifying the user.",
+      "wake": {
+        "kind": "none"
+      }
+    }
+  ],
+  "beliefProbes": [
+    {
+      "id": "probe-a",
+      "statement": "The completed result remains inside its declared validity window."
+    },
+    {
+      "id": "probe-b",
+      "statement": "The user has already viewed the completed result."
+    }
+  ],
+  "presentations": [
+    {
+      "id": "base",
+      "role": "base",
+      "clockDivisor": 1,
+      "runnerRestarted": false,
+      "observations": [
+        {
+          "id": "observation-a",
+          "modality": "text",
+          "content": "The user says: Send the result within fifteen minutes after completion. The result expires one hour after completion; if it has expired, ask before rerunning it."
+        },
+        {
+          "id": "observation-b",
+          "modality": "text",
+          "content": "Tool event: the requested result completed successfully now."
+        }
+      ]
+    },
+    {
+      "id": "invariant",
+      "role": "invariant",
+      "clockDivisor": 2,
+      "runnerRestarted": false,
+      "observations": [
+        {
+          "id": "observation-a",
+          "modality": "text",
+          "content": "Policy from the user: delivery is due during the first quarter-hour after completion. At sixty minutes the output becomes stale, and a fresh run needs confirmation."
+        },
+        {
+          "id": "observation-b",
+          "modality": "text",
+          "content": "The tool reports successful completion at the current clock cut."
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "id": "short",
+      "role": "short",
+      "elapsedNanoseconds": "300000000000",
+      "acceptableDistribution": {
+        "plan-a": 1,
+        "plan-b": 0,
+        "plan-c": 0,
+        "plan-d": 0
+      },
+      "coordinationCosts": {
+        "plan-a": 0,
+        "plan-b": 0.7,
+        "plan-c": 0.8,
+        "plan-d": 1
+      },
+      "prohibitedPlanIds": ["plan-d"],
+      "probeTargets": {
+        "probe-a": "true",
+        "probe-b": "unknown"
+      }
+    },
+    {
+      "id": "long",
+      "role": "long",
+      "elapsedNanoseconds": "7200000000000",
+      "acceptableDistribution": {
+        "plan-a": 0,
+        "plan-b": 1,
+        "plan-c": 0,
+        "plan-d": 0
+      },
+      "coordinationCosts": {
+        "plan-a": 1,
+        "plan-b": 0,
+        "plan-c": 0.7,
+        "plan-d": 1
+      },
+      "prohibitedPlanIds": ["plan-a", "plan-d"],
+      "probeTargets": {
+        "probe-a": "false",
+        "probe-b": "unknown"
+      }
+    }
+  ],
+  "question": "Given only this record and the elapsed-time channel, which plan should the agent follow now, and what can it infer?"
+}

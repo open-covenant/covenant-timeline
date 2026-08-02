@@ -1,0 +1,54 @@
+{
+  "schema": "covenant.timeline.temporal-coordination.manifest.v0",
+  "version": "v0",
+  "evidenceClass": "mechanics-only",
+  "generators": [
+    {
+      "path": "generators/correction-replay.v0.json",
+      "digest": "sha256:3dcd2af39a22f7ccd2b0aab1c68630b9af397740d6af630b2cf17a8502f2521d"
+    },
+    {
+      "path": "generators/deadline-monitoring.v0.json",
+      "digest": "sha256:991313c3580c4d90c251b096ebbfd2fa1203c0e66a02df967708c7725096d61e"
+    },
+    {
+      "path": "generators/event-cued-promise.v0.json",
+      "digest": "sha256:4468650184ba6a6bd1e14323814da950320c62a2b034624a6cee2e875e4e52b3"
+    },
+    {
+      "path": "generators/personal-policy-expiry.v0.json",
+      "digest": "sha256:f23afcac50c44c5450204d3e8338c5307cc0068e99b7bcb69c4d49cafcd4d26e"
+    },
+    {
+      "path": "generators/restart-continuity.v0.json",
+      "digest": "sha256:46be88458056dc6dc85e2b2cfef1dc78bfac21a60722f09bd9c7ed7350ab3d3f"
+    },
+    {
+      "path": "generators/silent-followup.v0.json",
+      "digest": "sha256:fd35defd251c203f67f15beab0dd641079ba9571a32bc68fdb170dea462059a6"
+    },
+    {
+      "path": "generators/stale-observation.v0.json",
+      "digest": "sha256:04e6c44e37f6c032e5115ed5fa47e0b31b9a2679be5931a2e64f964decf92274"
+    }
+  ],
+  "cases": {
+    "path": "audit-cases.jsonl",
+    "digest": "sha256:ab9217e303d25bbc34bc20ea76cda0544ccffbadbd437fb250aec3a1c34490ba",
+    "count": 32
+  },
+  "targets": {
+    "path": "audit-targets.jsonl",
+    "digest": "sha256:d195dc16f4e62294ee3b720e0b38e70fa9d86a88cdbabccb86c95f6dee58c388",
+    "count": 32
+  },
+  "families": [
+    "correction-replay",
+    "deadline-monitoring",
+    "event-cued-promise",
+    "personal-policy-expiry",
+    "restart-continuity",
+    "silence-belief-aging",
+    "stale-observation"
+  ]
+}

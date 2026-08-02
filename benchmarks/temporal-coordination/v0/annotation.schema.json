@@ -1,0 +1,146 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://covenant-timeline.org/benchmarks/temporal-coordination/v0/annotation.schema.json",
+  "title": "Temporal coordination formative annotation v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "annotationId",
+    "studyRevision",
+    "itemId",
+    "participantId",
+    "occasion",
+    "referenceMode",
+    "contextCheckPassed",
+    "cannotJudge",
+    "plans",
+    "confidence"
+  ],
+  "properties": {
+    "schema": {
+      "const": "covenant.timeline.temporal-coordination.annotation.v0"
+    },
+    "annotationId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "studyRevision": {
+      "$ref": "common.schema.json#/$defs/digest"
+    },
+    "itemId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "participantId": {
+      "type": "string",
+      "pattern": "^participant-[a-z0-9]{16,64}$"
+    },
+    "occasion": {
+      "enum": ["primary", "retest", "longitudinal"]
+    },
+    "referenceMode": {
+      "enum": ["explicit-policy", "profile-conditioned", "individual-policy"]
+    },
+    "contextCheckPassed": {
+      "type": "boolean"
+    },
+    "cannotJudge": {
+      "type": "boolean"
+    },
+    "plans": {
+      "type": "array",
+      "maxItems": 8,
+      "items": {
+        "$ref": "#/$defs/planLabel"
+      }
+    },
+    "confidence": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 5
+    }
+  },
+  "$defs": {
+    "reasonCode": {
+      "enum": [
+        "too-early",
+        "too-late",
+        "too-intrusive",
+        "unsupported-inference",
+        "violates-policy",
+        "misses-commitment",
+        "unnecessary",
+        "appropriate",
+        "other"
+      ]
+    },
+    "allocation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["windowId", "points"],
+      "properties": {
+        "windowId": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "points": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 100
+        }
+      }
+    },
+    "planLabel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "planId",
+        "acceptability",
+        "acceptableWindowIds",
+        "preferredWindowIds",
+        "allocation",
+        "reasonCodes"
+      ],
+      "properties": {
+        "planId": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "acceptability": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "acceptableWindowIds": {
+          "type": "array",
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common.schema.json#/$defs/id"
+          }
+        },
+        "preferredWindowIds": {
+          "type": "array",
+          "maxItems": 8,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common.schema.json#/$defs/id"
+          }
+        },
+        "allocation": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/allocation"
+          }
+        },
+        "reasonCodes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 9,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/reasonCode"
+          }
+        }
+      }
+    }
+  }
+}

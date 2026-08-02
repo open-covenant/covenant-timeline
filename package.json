@@ -18,6 +18,11 @@
     "conformance:cross-check": "python3 scripts/check-jcs-python.py",
     "reducer:cross-check": "python3 scripts/check-python-reducer.py",
     "temporal:cross-check": "python3 scripts/check-python-v0alpha3-verifier.py",
+    "temporal-coordination:aggregate": "node scripts/temporal-coordination/aggregate-labels.mjs",
+    "temporal-coordination:check": "node scripts/temporal-coordination/validate.mjs",
+    "temporal-coordination:materialize": "node scripts/temporal-coordination/materialize.mjs --write",
+    "temporal-coordination:score": "node scripts/temporal-coordination/scorer.mjs",
+    "temporal-coordination:test": "node --test scripts/temporal-coordination/schemas.test.mjs scripts/temporal-coordination/generators.test.mjs scripts/temporal-coordination/labels.test.mjs scripts/temporal-coordination/scorer.test.mjs",
     "replay:benchmark": "pnpm build && node scripts/benchmark-replay.mjs",
     "coverage:check": "pnpm -r --workspace-concurrency=1 --if-present coverage",
     "demo": "pnpm build && node packages/prototype/dist/cli.js verify conformance/v0alpha1/runs/successful.json",
@@ -64,7 +69,7 @@
     "temporal:correction-demo": "pnpm build && node examples/correction-replay.mjs",
     "temporal:demo": "pnpm build && node examples/temporal-reasoning.mjs",
     "typecheck": "pnpm -r --if-present typecheck",
-    "verify": "pnpm format:check && pnpm boundary:check && pnpm spec:check && pnpm release:check && pnpm release:test && pnpm release:mcp:check && pnpm release:mcp:test && pnpm release:evidence:check && pnpm release:evidence:test && pnpm conformance:check && pnpm examples:test && pnpm model-eval:test && pnpm model-proposal:test && pnpm github-profile:check && pnpm public-runs:check && pnpm lint && pnpm typecheck && pnpm coverage:check && pnpm sbom:test && pnpm pack:check && pnpm mcp:pack:check"
+    "verify": "pnpm format:check && pnpm boundary:check && pnpm spec:check && pnpm release:check && pnpm release:test && pnpm release:mcp:check && pnpm release:mcp:test && pnpm release:evidence:check && pnpm release:evidence:test && pnpm conformance:check && pnpm examples:test && pnpm model-eval:test && pnpm model-proposal:test && pnpm temporal-coordination:test && pnpm github-profile:check && pnpm public-runs:check && pnpm lint && pnpm typecheck && pnpm coverage:check && pnpm sbom:test && pnpm pack:check && pnpm mcp:pack:check"
   },
   "devDependencies": {
     "ajv": "^8.17.1",

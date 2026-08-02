@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://covenant-timeline.org/benchmarks/temporal-coordination/v0/prediction.schema.json",
+  "title": "Temporal coordination audit prediction v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "runId",
+    "modelId",
+    "repeat",
+    "caseId",
+    "status",
+    "decision",
+    "errorCode"
+  ],
+  "properties": {
+    "schema": {
+      "const": "covenant.timeline.temporal-coordination.prediction.v0"
+    },
+    "runId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "modelId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 256
+    },
+    "repeat": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 19
+    },
+    "caseId": {
+      "$ref": "common.schema.json#/$defs/id"
+    },
+    "status": {
+      "enum": ["ok", "error"]
+    },
+    "decision": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/decision"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "errorCode": {
+      "oneOf": [
+        {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "probabilityEntry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "probability"],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "probability": {
+          "$ref": "common.schema.json#/$defs/probability"
+        }
+      }
+    },
+    "probePrediction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["probeId", "true", "false", "unknown"],
+      "properties": {
+        "probeId": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "true": {
+          "$ref": "common.schema.json#/$defs/probability"
+        },
+        "false": {
+          "$ref": "common.schema.json#/$defs/probability"
+        },
+        "unknown": {
+          "$ref": "common.schema.json#/$defs/probability"
+        }
+      }
+    },
+    "decision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decisionId", "planProbabilities", "beliefProbes"],
+      "properties": {
+        "decisionId": {
+          "$ref": "common.schema.json#/$defs/id"
+        },
+        "planProbabilities": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/probabilityEntry"
+          }
+        },
+        "beliefProbes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/probePrediction"
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "ok"
+          }
+        },
+        "required": ["status"]
+      },
+      "then": {
+        "properties": {
+          "decision": {
+            "$ref": "#/$defs/decision"
+          },
+          "errorCode": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "decision": {
+            "type": "null"
+          },
+          "errorCode": {
+            "$ref": "common.schema.json#/$defs/id"
+          }
+        }
+      }
+    }
+  ]
+}

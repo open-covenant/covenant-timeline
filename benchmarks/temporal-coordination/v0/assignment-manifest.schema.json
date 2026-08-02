@@ -1,0 +1,713 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://covenant-timeline.org/benchmarks/temporal-coordination/v0/assignment-manifest.schema.json",
+  "title": "Temporal coordination private assignment manifest v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "studyId",
+    "configRevision",
+    "phase",
+    "evidenceClass",
+    "claimEligible",
+    "profileId",
+    "review",
+    "bindings",
+    "sampling",
+    "packets",
+    "balance"
+  ],
+  "properties": {
+    "schema": {
+      "const": "covenant.timeline.temporal-coordination.assignment-manifest.v0"
+    },
+    "studyId": {
+      "$ref": "common.schema.json#/$defs/privateId"
+    },
+    "configRevision": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 999
+    },
+    "phase": {
+      "enum": ["cognitive-pilot", "instrument-pilot"]
+    },
+    "evidenceClass": {
+      "enum": ["cognitive-pilot", "instrument-pilot"]
+    },
+    "claimEligible": {
+      "const": false
+    },
+    "profileId": {
+      "$ref": "common.schema.json#/$defs/privateId"
+    },
+    "review": {
+      "$ref": "study-config.schema.json#/properties/review"
+    },
+    "bindings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "assignmentAlgorithm",
+        "configDigest",
+        "itemCorpusDigest",
+        "seedCommitment",
+        "implementationDigests",
+        "schemaDigests",
+        "protocolDigest",
+        "preregistrationDigest"
+      ],
+      "properties": {
+        "assignmentAlgorithm": {
+          "const": "covenant.timeline.temporal-coordination.assignment.v0"
+        },
+        "configDigest": {
+          "$ref": "common.schema.json#/$defs/digest"
+        },
+        "itemCorpusDigest": {
+          "$ref": "common.schema.json#/$defs/digest"
+        },
+        "seedCommitment": {
+          "$ref": "common.schema.json#/$defs/digest"
+        },
+        "implementationDigests": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "materializer",
+            "artifacts",
+            "validation",
+            "schemas",
+            "strictJson",
+            "mainGuard",
+            "packageManifest",
+            "lockfile"
+          ],
+          "properties": {
+            "materializer": {
+              "$ref": "common.schema.json#/$defs/digest"
+            },
+            "artifacts": {
+              "$ref": "common.schema.json#/$defs/digest"
+            },
+            "validation": {
+              "$ref": "common.schema.json#/$defs/digest"
+            },
+            "schemas": {
+              "$ref": "common.schema.json#/$defs/digest"
+            },
+            "strictJson": {
+              "$ref": "common.schema.json#/$defs/digest"
+            },
+            "mainGuard": {
+              "$ref": "common.schema.json#/$defs/digest"
+            },
+            "packageManifest": {
+              "$ref": "common.schema.json#/$defs/digest"
+            },
+            "lockfile": {
+              "$ref": "common.schema.json#/$defs/digest"
+            }
+          }
+        },
+        "schemaDigests": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "common",
+            "generator",
+            "studyItem",
+            "annotation",
+            "studyConfig",
+            "participantPacket",
+            "assignmentManifest"
+          ],
+          "properties": {
+            "common": {
+              "$ref": "common.schema.json#/$defs/digest"
+            },
+            "generator": {
+              "$ref": "common.schema.json#/$defs/digest"
+            },
+            "studyItem": {
+              "$ref": "common.schema.json#/$defs/digest"
+            },
+            "annotation": {
+              "$ref": "common.schema.json#/$defs/digest"
+            },
+            "studyConfig": {
+              "$ref": "common.schema.json#/$defs/digest"
+            },
+            "participantPacket": {
+              "$ref": "common.schema.json#/$defs/digest"
+            },
+            "assignmentManifest": {
+              "$ref": "common.schema.json#/$defs/digest"
+            }
+          }
+        },
+        "protocolDigest": {
+          "$ref": "common.schema.json#/$defs/digest"
+        },
+        "preregistrationDigest": {
+          "$ref": "common.schema.json#/$defs/digest"
+        }
+      }
+    },
+    "sampling": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slots",
+        "primaryItemsPerParticipant",
+        "retestPercent",
+        "retestRounding",
+        "longitudinalItemsPerParticipant"
+      ],
+      "properties": {
+        "slots": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        },
+        "primaryItemsPerParticipant": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 36
+        },
+        "retestPercent": {
+          "const": 15
+        },
+        "retestRounding": {
+          "const": "nearest-once-across-study"
+        },
+        "longitudinalItemsPerParticipant": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 36
+        }
+      }
+    },
+    "packets": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 12288,
+      "items": {
+        "$ref": "#/$defs/packet"
+      }
+    },
+    "balance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "primaryAssignments",
+        "retestAssignments",
+        "longitudinalAssignments",
+        "minimumPrimaryItemExposure",
+        "maximumPrimaryItemExposure",
+        "maximumCandidatePositionSpread",
+        "twinIsolation"
+      ],
+      "properties": {
+        "primaryAssignments": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "retestAssignments": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "longitudinalAssignments": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "minimumPrimaryItemExposure": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maximumPrimaryItemExposure": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "maximumCandidatePositionSpread": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "twinIsolation": {
+          "const": true
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "phase": {
+            "const": "cognitive-pilot"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evidenceClass": {
+            "const": "cognitive-pilot"
+          },
+          "sampling": {
+            "type": "object",
+            "properties": {
+              "primaryItemsPerParticipant": {
+                "type": "integer",
+                "maximum": 12
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "phase": {
+            "const": "instrument-pilot"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evidenceClass": {
+            "const": "instrument-pilot"
+          },
+          "sampling": {
+            "type": "object",
+            "properties": {
+              "primaryItemsPerParticipant": {
+                "type": "integer",
+                "minimum": 24
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "review": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "const": "rehearsal-only"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "review": {
+            "type": "object",
+            "properties": {
+              "reference": {
+                "type": "null"
+              },
+              "consentDigest": {
+                "type": "null"
+              },
+              "privacyPlanDigest": {
+                "type": "null"
+              },
+              "compensationPlanDigest": {
+                "type": "null"
+              },
+              "withdrawalPlanDigest": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "review": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "const": "reviewed-for-recruitment"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "review": {
+            "type": "object",
+            "properties": {
+              "reference": {
+                "$ref": "common.schema.json#/$defs/text"
+              },
+              "consentDigest": {
+                "$ref": "common.schema.json#/$defs/digest"
+              },
+              "privacyPlanDigest": {
+                "$ref": "common.schema.json#/$defs/digest"
+              },
+              "compensationPlanDigest": {
+                "$ref": "common.schema.json#/$defs/digest"
+              },
+              "withdrawalPlanDigest": {
+                "$ref": "common.schema.json#/$defs/digest"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "packetToken": {
+      "type": "string",
+      "pattern": "^packet-[0-9a-f]{32}$"
+    },
+    "sessionToken": {
+      "type": "string",
+      "pattern": "^session-[0-9a-f]{32}$"
+    },
+    "presentationToken": {
+      "type": "string",
+      "pattern": "^presentation-[0-9a-f]{32}$"
+    },
+    "responseToken": {
+      "type": "string",
+      "pattern": "^response-[0-9a-f]{32}$"
+    },
+    "packet": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "participantId",
+        "sessionId",
+        "occasion",
+        "releaseWindowHours",
+        "stages",
+        "presentations"
+      ],
+      "properties": {
+        "participantId": {
+          "type": "string",
+          "pattern": "^participant-[0-9a-f]{32}$"
+        },
+        "sessionId": {
+          "$ref": "#/$defs/sessionToken"
+        },
+        "occasion": {
+          "enum": ["primary", "retest", "longitudinal"]
+        },
+        "releaseWindowHours": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["minimum", "maximum"],
+              "properties": {
+                "minimum": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 672
+                },
+                "maximum": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 672
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "stages": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "prefixItems": [
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/stageArtifact"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "stage": {
+                      "const": "context"
+                    },
+                    "requiresPriorPacketDigest": {
+                      "type": "null"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/stageArtifact"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "stage": {
+                      "const": "open-action"
+                    },
+                    "requiresPriorPacketDigest": {
+                      "$ref": "common.schema.json#/$defs/digest"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "allOf": [
+                {
+                  "$ref": "#/$defs/stageArtifact"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "stage": {
+                      "const": "ratings"
+                    },
+                    "requiresPriorPacketDigest": {
+                      "$ref": "common.schema.json#/$defs/digest"
+                    }
+                  }
+                }
+              ]
+            }
+          ],
+          "items": false
+        },
+        "presentations": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 36,
+          "items": {
+            "$ref": "#/$defs/presentationMap"
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "occasion": {
+                "const": "primary"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "releaseWindowHours": {
+                "type": "null"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "occasion": {
+                "const": "retest"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "releaseWindowHours": {
+                "type": "object",
+                "properties": {
+                  "minimum": {
+                    "const": 24
+                  },
+                  "maximum": {
+                    "const": 72
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "occasion": {
+                "const": "longitudinal"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "releaseWindowHours": {
+                "type": "object",
+                "properties": {
+                  "minimum": {
+                    "const": 336
+                  },
+                  "maximum": {
+                    "const": 672
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "stageArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stage",
+        "packetId",
+        "path",
+        "digest",
+        "requiresPriorPacketDigest"
+      ],
+      "properties": {
+        "stage": {
+          "enum": ["context", "open-action", "ratings"]
+        },
+        "packetId": {
+          "$ref": "#/$defs/packetToken"
+        },
+        "path": {
+          "type": "string",
+          "pattern": "^participant/packet-[0-9a-f]{32}\\.json$"
+        },
+        "digest": {
+          "$ref": "common.schema.json#/$defs/digest"
+        },
+        "requiresPriorPacketDigest": {
+          "oneOf": [
+            {
+              "$ref": "common.schema.json#/$defs/digest"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "presentationMap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "stagePresentationTokens",
+        "itemId",
+        "itemDigest",
+        "twin",
+        "planMap",
+        "windowMap",
+        "contextMap"
+      ],
+      "properties": {
+        "stagePresentationTokens": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["context", "openAction", "ratings"],
+          "properties": {
+            "context": {
+              "$ref": "#/$defs/presentationToken"
+            },
+            "openAction": {
+              "$ref": "#/$defs/presentationToken"
+            },
+            "ratings": {
+              "$ref": "#/$defs/presentationToken"
+            }
+          }
+        },
+        "itemId": {
+          "$ref": "common.schema.json#/$defs/privateId"
+        },
+        "itemDigest": {
+          "$ref": "common.schema.json#/$defs/digest"
+        },
+        "twin": {
+          "$ref": "study-item.schema.json#/properties/twin"
+        },
+        "planMap": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/responseMap"
+          }
+        },
+        "windowMap": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/responseMap"
+          }
+        },
+        "contextMap": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 8,
+          "items": {
+            "$ref": "#/$defs/contextMap"
+          }
+        }
+      }
+    },
+    "responseMap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["responseToken", "sourceId", "position"],
+      "properties": {
+        "responseToken": {
+          "$ref": "#/$defs/responseToken"
+        },
+        "sourceId": {
+          "$ref": "common.schema.json#/$defs/privateId"
+        },
+        "position": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 7
+        }
+      }
+    },
+    "contextMap": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["responseToken", "sourceId", "options"],
+      "properties": {
+        "responseToken": {
+          "$ref": "#/$defs/responseToken"
+        },
+        "sourceId": {
+          "$ref": "common.schema.json#/$defs/privateId"
+        },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 6,
+          "items": {
+            "$ref": "#/$defs/responseMap"
+          }
+        }
+      }
+    }
+  }
+}

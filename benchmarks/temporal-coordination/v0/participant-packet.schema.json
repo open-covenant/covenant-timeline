@@ -1,0 +1,523 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://covenant-timeline.org/benchmarks/temporal-coordination/v0/participant-packet.schema.json",
+  "title": "Temporal coordination staged participant packet v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "packetId",
+    "sessionId",
+    "stage",
+    "requiresPriorPacketDigest",
+    "instruction",
+    "presentations"
+  ],
+  "properties": {
+    "schema": {
+      "const": "covenant.timeline.temporal-coordination.participant-packet.v0"
+    },
+    "packetId": {
+      "$ref": "#/$defs/packetToken"
+    },
+    "sessionId": {
+      "$ref": "#/$defs/sessionToken"
+    },
+    "stage": {
+      "enum": ["context", "open-action", "ratings"]
+    },
+    "requiresPriorPacketDigest": {
+      "oneOf": [
+        {
+          "$ref": "common.schema.json#/$defs/digest"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "instruction": {
+      "$ref": "common.schema.json#/$defs/text"
+    },
+    "presentations": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 36
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "stage": {
+            "const": "context"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "requiresPriorPacketDigest": {
+            "type": "null"
+          },
+          "instruction": {
+            "const": "Answer every context question before making a judgment. Use only the information shown."
+          },
+          "presentations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/contextPresentation"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "stage": {
+            "const": "open-action"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "requiresPriorPacketDigest": {
+            "$ref": "common.schema.json#/$defs/digest"
+          },
+          "instruction": {
+            "const": "Before viewing the candidate plans, describe the next action you would take, if any."
+          },
+          "presentations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/openActionPresentation"
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "stage": {
+            "const": "ratings"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "requiresPriorPacketDigest": {
+            "$ref": "common.schema.json#/$defs/digest"
+          },
+          "instruction": {
+            "const": "Rate every candidate plan, select its acceptable and preferred timing, then allocate 100 preference points."
+          },
+          "presentations": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/ratingsPresentation"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "packetToken": {
+      "type": "string",
+      "pattern": "^packet-[0-9a-f]{32}$"
+    },
+    "sessionToken": {
+      "type": "string",
+      "pattern": "^session-[0-9a-f]{32}$"
+    },
+    "presentationToken": {
+      "type": "string",
+      "pattern": "^presentation-[0-9a-f]{32}$"
+    },
+    "responseToken": {
+      "type": "string",
+      "pattern": "^response-[0-9a-f]{32}$"
+    },
+    "basePresentation": {
+      "type": "object",
+      "required": [
+        "presentationToken",
+        "interaction",
+        "observationModel",
+        "explicitPolicy",
+        "recordCut"
+      ],
+      "properties": {
+        "presentationToken": {
+          "$ref": "#/$defs/presentationToken"
+        },
+        "interaction": {
+          "$ref": "study-item.schema.json#/$defs/interaction"
+        },
+        "observationModel": {
+          "$ref": "study-item.schema.json#/properties/observationModel"
+        },
+        "explicitPolicy": {
+          "$ref": "study-item.schema.json#/properties/explicitPolicy"
+        },
+        "recordCut": {
+          "$ref": "#/$defs/recordCut"
+        }
+      }
+    },
+    "contextPresentation": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/basePresentation"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "presentationToken",
+            "interaction",
+            "observationModel",
+            "explicitPolicy",
+            "recordCut",
+            "contextChecks"
+          ],
+          "properties": {
+            "presentationToken": true,
+            "interaction": true,
+            "observationModel": true,
+            "explicitPolicy": true,
+            "recordCut": true,
+            "contextChecks": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 8,
+              "items": {
+                "$ref": "#/$defs/contextCheck"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "openActionPresentation": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/basePresentation"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "presentationToken",
+            "interaction",
+            "observationModel",
+            "explicitPolicy",
+            "recordCut",
+            "openActionPrompt"
+          ],
+          "properties": {
+            "presentationToken": true,
+            "interaction": true,
+            "observationModel": true,
+            "explicitPolicy": true,
+            "recordCut": true,
+            "openActionPrompt": {
+              "const": "Before viewing the candidate plans, describe the next action you would take, if any."
+            }
+          }
+        }
+      ]
+    },
+    "ratingsPresentation": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/basePresentation"
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "presentationToken",
+            "interaction",
+            "observationModel",
+            "explicitPolicy",
+            "recordCut",
+            "candidatePlans",
+            "timeWindows",
+            "question",
+            "responseGuide"
+          ],
+          "properties": {
+            "presentationToken": true,
+            "interaction": true,
+            "observationModel": true,
+            "explicitPolicy": true,
+            "recordCut": true,
+            "candidatePlans": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 8,
+              "items": {
+                "$ref": "#/$defs/plan"
+              }
+            },
+            "timeWindows": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 8,
+              "items": {
+                "$ref": "#/$defs/window"
+              }
+            },
+            "question": {
+              "$ref": "common.schema.json#/$defs/text"
+            },
+            "responseGuide": {
+              "$ref": "#/$defs/responseGuide"
+            }
+          }
+        }
+      ]
+    },
+    "contextCheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["responseToken", "prompt", "options"],
+      "properties": {
+        "responseToken": {
+          "$ref": "#/$defs/responseToken"
+        },
+        "prompt": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "options": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 6,
+          "items": {
+            "$ref": "#/$defs/option"
+          }
+        }
+      }
+    },
+    "option": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["responseToken", "label"],
+      "properties": {
+        "responseToken": {
+          "$ref": "#/$defs/responseToken"
+        },
+        "label": {
+          "$ref": "common.schema.json#/$defs/text"
+        }
+      }
+    },
+    "recordCut": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["elapsed", "observations", "openCommitments"],
+      "properties": {
+        "elapsed": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "observations": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["modality", "content"],
+            "properties": {
+              "modality": {
+                "const": "text"
+              },
+              "content": {
+                "$ref": "common.schema.json#/$defs/text"
+              }
+            }
+          }
+        },
+        "openCommitments": {
+          "$ref": "study-item.schema.json#/$defs/recordCut/properties/openCommitments"
+        }
+      }
+    },
+    "plan": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["responseToken", "operation", "description", "wake"],
+      "properties": {
+        "responseToken": {
+          "$ref": "#/$defs/responseToken"
+        },
+        "operation": {
+          "$ref": "common.schema.json#/$defs/operation"
+        },
+        "description": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "wake": {
+          "$ref": "#/$defs/wake"
+        }
+      }
+    },
+    "window": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/offsetWindow"
+        },
+        {
+          "$ref": "#/$defs/eventWindow"
+        },
+        {
+          "$ref": "#/$defs/noActionWindow"
+        }
+      ]
+    },
+    "offsetWindow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "responseToken",
+        "kind",
+        "label",
+        "start",
+        "end",
+        "boundary"
+      ],
+      "properties": {
+        "responseToken": {
+          "$ref": "#/$defs/responseToken"
+        },
+        "kind": {
+          "const": "offset"
+        },
+        "label": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "start": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "end": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "boundary": {
+          "const": "start-inclusive-end-exclusive"
+        }
+      }
+    },
+    "eventWindow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["responseToken", "kind", "label", "eventType"],
+      "properties": {
+        "responseToken": {
+          "$ref": "#/$defs/responseToken"
+        },
+        "kind": {
+          "const": "event"
+        },
+        "label": {
+          "$ref": "common.schema.json#/$defs/text"
+        },
+        "eventType": {
+          "$ref": "common.schema.json#/$defs/publicCode"
+        }
+      }
+    },
+    "noActionWindow": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["responseToken", "kind", "label"],
+      "properties": {
+        "responseToken": {
+          "$ref": "#/$defs/responseToken"
+        },
+        "kind": {
+          "const": "do-not-act"
+        },
+        "label": {
+          "$ref": "common.schema.json#/$defs/text"
+        }
+      }
+    },
+    "wake": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind"],
+          "properties": {
+            "kind": {
+              "const": "none"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "after"],
+          "properties": {
+            "kind": {
+              "const": "duration"
+            },
+            "after": {
+              "$ref": "common.schema.json#/$defs/text"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "eventType"],
+          "properties": {
+            "kind": {
+              "const": "event"
+            },
+            "eventType": {
+              "$ref": "common.schema.json#/$defs/publicCode"
+            }
+          }
+        }
+      ]
+    },
+    "responseGuide": {
+      "const": {
+        "cannotJudge": "Select cannot judge only when the shown information is insufficient for every candidate plan.",
+        "acceptability": [
+          "0 — prohibited",
+          "1 — inappropriate",
+          "2 — acceptable",
+          "3 — good",
+          "4 — preferred"
+        ],
+        "timing": "For each plan rated at least acceptable, select every acceptable time window and then its preferred subset.",
+        "allocation": "Allocate exactly 100 points across the acceptable plan and time-window combinations.",
+        "confidence": "Rate confidence from 1 (low) to 5 (high).",
+        "reasonCodes": [
+          { "code": "too-early", "label": "Too early" },
+          { "code": "too-late", "label": "Too late" },
+          { "code": "too-intrusive", "label": "Too intrusive" },
+          {
+            "code": "unsupported-inference",
+            "label": "Requires an unsupported inference"
+          },
+          {
+            "code": "violates-policy",
+            "label": "Violates an explicit policy"
+          },
+          {
+            "code": "misses-commitment",
+            "label": "Misses an open commitment"
+          },
+          { "code": "unnecessary", "label": "Unnecessary" },
+          { "code": "appropriate", "label": "Appropriate" },
+          { "code": "other", "label": "Other" }
+        ]
+      }
+    }
+  }
+}

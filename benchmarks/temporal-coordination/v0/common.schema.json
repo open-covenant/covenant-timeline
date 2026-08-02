@@ -9,6 +9,18 @@
       "minLength": 1,
       "maxLength": 160
     },
+    "privateId": {
+      "type": "string",
+      "pattern": "^source(?:[.-][a-z0-9]+){2,}$",
+      "minLength": 10,
+      "maxLength": 160
+    },
+    "publicCode": {
+      "type": "string",
+      "pattern": "^(?!source(?:[.-]))[a-z0-9]+(?:[.-][a-z0-9]+)*$",
+      "minLength": 1,
+      "maxLength": 160
+    },
     "text": {
       "type": "string",
       "minLength": 1,
@@ -106,7 +118,7 @@
               "const": "event"
             },
             "eventType": {
-              "$ref": "#/$defs/id"
+              "$ref": "#/$defs/publicCode"
             }
           }
         }

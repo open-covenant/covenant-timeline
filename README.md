@@ -148,25 +148,21 @@ seconds later, after the deadline, or months later. The words alone do not tell
 the agent what changed during the gap, which commitments remain open, or
 whether speaking now would help.
 
-Timeline is investigating a model architecture for coordination across live
-conversation, silence, sessions, deadlines, and long-term interaction history.
-The proposed architecture would couple persistent temporal state into multiple
-layers of an open-weight model, checkpoint it through a model-bound runtime, and
-jointly train its state dynamics with content, action, and next-wake timing. Its
-benchmark will compare that design against timestamps, narrative memory, the
-current Timeline kernel, proactive schedulers, and graph-matched recurrent and
-continuous-time controllers.
+Timeline is researching whether persistent, learned temporal state can help
+models coordinate across silence, restarts, commitments, and long gaps. No
+human or model result supports that hypothesis yet. The linked research program
+defines the evidence required before candidate-model work begins.
 
 The [research program](./docs/temporal-presence-research.md) defines the
 scientific rationale, prior art, causal tests, privacy boundary, and predeclared
 research gates. It is a hypothesis, not a product capability or benchmark
 result.
 
-The [v0 temporal-coordination audit](./benchmarks/temporal-coordination/v0/README.md)
-now exercises sensitivity twins, invariance twins, restart equivalence,
-target isolation, belief probes, scoring, and the formative-label data contract.
-It is a public mechanics test with `claimEligible: false`, not evidence that the
-proposed architecture works.
+The [v0 temporal-coordination area](./benchmarks/temporal-coordination/v0/README.md)
+tests public counterfactual and scoring mechanics plus deterministic preparation
+of private cognitive- and instrument-pilot packets. This is rehearsal
+infrastructure with `claimEligible: false`, not a participant interface,
+submission system, human result, or model-effect result.
 
 ## Connect an agent to the source-built MCP server
 

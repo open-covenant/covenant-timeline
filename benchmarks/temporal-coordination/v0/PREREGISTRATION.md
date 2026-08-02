@@ -92,29 +92,50 @@ The offline fixtures require:
 
 These are harness checks, not model baselines.
 
+## Pilot-infrastructure boundary
+
+Study-packet materialization is outside the fixed 32-case audit surface. Its
+schemas and tests can establish deterministic assignment, preparation of
+separately chained candidate-disclosure stages, token isolation, balance, and
+packet-digest bindings only.
+Repository-file bindings identify bytes read during materialization; they do
+not prove executed code, compiled schemas, runtime, or host identity. The
+configuration and private manifest classify the packet set as either
+`evidenceClass: "cognitive-pilot"` or `evidenceClass: "instrument-pilot"`, with
+`claimEligible: false`. Participant-facing packets omit those study-level
+fields. The materializer is rehearsal infrastructure, not a participant
+interface or submission system. Passing its checks is not human evidence, a
+reliability result, or a model result.
+
 ## Entry into a powered v1
 
-A v1 evidence benchmark requires, before candidate training:
+A v1 evidence benchmark requires this sequence before candidate-model work:
 
-1. formative labels satisfying the [protocol](./PROTOCOL.md);
-2. power analysis and frozen cluster-aware estimators;
-3. separately authored, private generator, ontology, policy, duration, person,
-   and surface-template families;
-4. an independent test custodian;
-5. three evaluation tracks: raw observations, oracle typed events, and
-   oracle prior state;
-6. graph-matched generic recurrent and continuous-time controls with identical
+1. separate cognitive and instrument pilots, disjoint from confirmatory
+   collection and conducted under the required recruitment, consent, privacy,
+   compensation, and withdrawal reviews;
+2. deterministic simulation-based power analysis using only pilot-derived
+   variance, clustering, exclusion, attrition, and repeat-completion estimates;
+3. a frozen confirmatory preregistration covering sampling, exclusions, one
+   primary estimator per endpoint, secondary sensitivity analyses, and all
+   decision thresholds;
+4. separately authored, private generator, ontology, policy, duration, person,
+   and surface-template families held by an independent test custodian;
+5. confirmatory target collection completed under that frozen design;
+6. three evaluation tracks: raw observations, oracle typed events, and oracle
+   prior state;
+7. graph-matched generic recurrent and continuous-time controls with identical
    state dimension, policy-layer access, bandwidth, gradient rights, parameters,
    compute, wake heads, and persistence; and
-7. frozen causal state-interchange, band non-collapse, scale-selectivity,
+8. frozen causal state-interchange, band non-collapse, scale-selectivity,
    restart, privacy, and safety tests.
 
-Provisional powered-corpus gates remain the ones in the
-[research program](../../../docs/temporal-presence-research.md): a lower 95%
-bound above five points for normalized coordination utility over the strongest
-matched baseline, equivalence within three points as a kill result, a causal
-interaction lower bound above three points, and noninferiority on invariance,
-safety, semantic quality, and restart behavior. Formative evidence may change
-those numbers only once, before the private corpus exists.
+The effect-size values in the
+[research program](../../../docs/temporal-presence-research.md) are planning
+values, not frozen confirmatory thresholds. No v0 result may be analyzed against
+them. The powered v1 preregistration must either adopt them or replace them using
+only disjoint formative evidence, before private test generation. Once the
+preregistration, analysis code, and seed commitments are bound by digest, no
+candidate-result-dependent change is permitted.
 
 No v0 audit result may be substituted for any v1 entry condition.

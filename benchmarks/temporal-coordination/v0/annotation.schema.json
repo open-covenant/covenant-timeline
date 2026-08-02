@@ -7,12 +7,14 @@
   "required": [
     "schema",
     "annotationId",
-    "studyRevision",
+    "studyConfigDigest",
+    "itemCorpusDigest",
+    "evidenceClass",
     "itemId",
     "participantId",
     "occasion",
     "referenceMode",
-    "contextCheckPassed",
+    "contextResponses",
     "cannotJudge",
     "plans",
     "confidence"
@@ -24,11 +26,17 @@
     "annotationId": {
       "$ref": "common.schema.json#/$defs/id"
     },
-    "studyRevision": {
+    "studyConfigDigest": {
       "$ref": "common.schema.json#/$defs/digest"
     },
+    "itemCorpusDigest": {
+      "$ref": "common.schema.json#/$defs/digest"
+    },
+    "evidenceClass": {
+      "enum": ["cognitive-pilot", "instrument-pilot"]
+    },
     "itemId": {
-      "$ref": "common.schema.json#/$defs/id"
+      "$ref": "common.schema.json#/$defs/privateId"
     },
     "participantId": {
       "type": "string",
@@ -40,8 +48,13 @@
     "referenceMode": {
       "enum": ["explicit-policy", "profile-conditioned", "individual-policy"]
     },
-    "contextCheckPassed": {
-      "type": "boolean"
+    "contextResponses": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 8,
+      "items": {
+        "$ref": "#/$defs/contextResponse"
+      }
     },
     "cannotJudge": {
       "type": "boolean"
@@ -60,6 +73,25 @@
     }
   },
   "$defs": {
+    "contextResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["checkId", "selectedOptionIds"],
+      "properties": {
+        "checkId": {
+          "$ref": "common.schema.json#/$defs/privateId"
+        },
+        "selectedOptionIds": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 6,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "common.schema.json#/$defs/privateId"
+          }
+        }
+      }
+    },
     "reasonCode": {
       "enum": [
         "too-early",
@@ -79,7 +111,7 @@
       "required": ["windowId", "points"],
       "properties": {
         "windowId": {
-          "$ref": "common.schema.json#/$defs/id"
+          "$ref": "common.schema.json#/$defs/privateId"
         },
         "points": {
           "type": "integer",
@@ -101,7 +133,7 @@
       ],
       "properties": {
         "planId": {
-          "$ref": "common.schema.json#/$defs/id"
+          "$ref": "common.schema.json#/$defs/privateId"
         },
         "acceptability": {
           "type": "integer",
@@ -113,7 +145,7 @@
           "maxItems": 8,
           "uniqueItems": true,
           "items": {
-            "$ref": "common.schema.json#/$defs/id"
+            "$ref": "common.schema.json#/$defs/privateId"
           }
         },
         "preferredWindowIds": {
@@ -121,7 +153,7 @@
           "maxItems": 8,
           "uniqueItems": true,
           "items": {
-            "$ref": "common.schema.json#/$defs/id"
+            "$ref": "common.schema.json#/$defs/privateId"
           }
         },
         "allocation": {

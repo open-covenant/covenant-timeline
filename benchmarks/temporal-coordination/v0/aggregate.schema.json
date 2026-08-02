@@ -6,6 +6,9 @@
   "additionalProperties": false,
   "required": [
     "schema",
+    "evidenceClass",
+    "claimEligible",
+    "studyConfigDigest",
     "itemId",
     "referenceMode",
     "profileId",
@@ -22,8 +25,17 @@
     "schema": {
       "const": "covenant.timeline.temporal-coordination.aggregate.v0"
     },
+    "evidenceClass": {
+      "enum": ["cognitive-pilot", "instrument-pilot"]
+    },
+    "claimEligible": {
+      "const": false
+    },
+    "studyConfigDigest": {
+      "$ref": "common.schema.json#/$defs/digest"
+    },
     "itemId": {
-      "$ref": "common.schema.json#/$defs/id"
+      "$ref": "common.schema.json#/$defs/privateId"
     },
     "referenceMode": {
       "enum": ["explicit-policy", "profile-conditioned", "individual-policy"]
@@ -31,7 +43,7 @@
     "profileId": {
       "oneOf": [
         {
-          "$ref": "common.schema.json#/$defs/id"
+          "$ref": "common.schema.json#/$defs/privateId"
         },
         {
           "type": "null"
@@ -70,9 +82,12 @@
     "reliability": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["preferredSplitHalfJensenShannon", "acceptableSetAgreement"],
+      "required": [
+        "diagnosticSplitHalfJensenShannon",
+        "acceptableSetAgreement"
+      ],
       "properties": {
-        "preferredSplitHalfJensenShannon": {
+        "diagnosticSplitHalfJensenShannon": {
           "$ref": "common.schema.json#/$defs/probability"
         },
         "acceptableSetAgreement": {
@@ -94,10 +109,10 @@
       ],
       "properties": {
         "planId": {
-          "$ref": "common.schema.json#/$defs/id"
+          "$ref": "common.schema.json#/$defs/privateId"
         },
         "windowId": {
-          "$ref": "common.schema.json#/$defs/id"
+          "$ref": "common.schema.json#/$defs/privateId"
         },
         "preferredMass": {
           "$ref": "common.schema.json#/$defs/probability"

@@ -1,0 +1,312 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://covenant-timeline.org/benchmarks/temporal-coordination/v0/study-config.schema.json",
+  "title": "Temporal coordination pilot configuration v0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "studyId",
+    "revision",
+    "phase",
+    "evidenceClass",
+    "claimEligible",
+    "itemCorpusDigest",
+    "seedCommitment",
+    "profile",
+    "sampling",
+    "review"
+  ],
+  "properties": {
+    "schema": {
+      "const": "covenant.timeline.temporal-coordination.study-config.v0"
+    },
+    "studyId": {
+      "$ref": "common.schema.json#/$defs/privateId"
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 999
+    },
+    "phase": {
+      "enum": ["cognitive-pilot", "instrument-pilot"]
+    },
+    "evidenceClass": {
+      "enum": ["cognitive-pilot", "instrument-pilot"]
+    },
+    "claimEligible": {
+      "const": false
+    },
+    "itemCorpusDigest": {
+      "$ref": "common.schema.json#/$defs/digest"
+    },
+    "seedCommitment": {
+      "$ref": "common.schema.json#/$defs/digest"
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "languageTag", "locale", "recruitmentSource"],
+      "properties": {
+        "id": {
+          "$ref": "common.schema.json#/$defs/privateId"
+        },
+        "languageTag": {
+          "type": "string",
+          "pattern": "^en(?:-[A-Za-z0-9]{2,8})*$",
+          "maxLength": 64
+        },
+        "locale": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 64
+        },
+        "recruitmentSource": {
+          "$ref": "common.schema.json#/$defs/text"
+        }
+      }
+    },
+    "sampling": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "slots",
+        "primaryItemsPerParticipant",
+        "retestPercent",
+        "retestRounding",
+        "retestWindowHours",
+        "longitudinalItemsPerParticipant",
+        "longitudinalWindowHours"
+      ],
+      "properties": {
+        "slots": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        },
+        "primaryItemsPerParticipant": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 36
+        },
+        "retestPercent": {
+          "const": 15
+        },
+        "retestRounding": {
+          "const": "nearest-once-across-study"
+        },
+        "retestWindowHours": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["minimum", "maximum"],
+          "properties": {
+            "minimum": {
+              "const": 24
+            },
+            "maximum": {
+              "const": 72
+            }
+          }
+        },
+        "longitudinalItemsPerParticipant": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 36
+        },
+        "longitudinalWindowHours": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["minimum", "maximum"],
+          "properties": {
+            "minimum": {
+              "const": 336
+            },
+            "maximum": {
+              "const": 672
+            }
+          }
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "reference",
+        "consentDigest",
+        "privacyPlanDigest",
+        "compensationPlanDigest",
+        "withdrawalPlanDigest"
+      ],
+      "properties": {
+        "status": {
+          "enum": ["rehearsal-only", "reviewed-for-recruitment"]
+        },
+        "reference": {
+          "oneOf": [
+            {
+              "$ref": "common.schema.json#/$defs/text"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "consentDigest": {
+          "$ref": "#/$defs/nullableDigest"
+        },
+        "privacyPlanDigest": {
+          "$ref": "#/$defs/nullableDigest"
+        },
+        "compensationPlanDigest": {
+          "$ref": "#/$defs/nullableDigest"
+        },
+        "withdrawalPlanDigest": {
+          "$ref": "#/$defs/nullableDigest"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "phase": {
+            "const": "cognitive-pilot"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evidenceClass": {
+            "const": "cognitive-pilot"
+          },
+          "sampling": {
+            "type": "object",
+            "properties": {
+              "primaryItemsPerParticipant": {
+                "type": "integer",
+                "maximum": 12
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "phase": {
+            "const": "instrument-pilot"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "evidenceClass": {
+            "const": "instrument-pilot"
+          },
+          "sampling": {
+            "type": "object",
+            "properties": {
+              "primaryItemsPerParticipant": {
+                "type": "integer",
+                "minimum": 24
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "review": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "const": "rehearsal-only"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "review": {
+            "type": "object",
+            "properties": {
+              "reference": {
+                "type": "null"
+              },
+              "consentDigest": {
+                "type": "null"
+              },
+              "privacyPlanDigest": {
+                "type": "null"
+              },
+              "compensationPlanDigest": {
+                "type": "null"
+              },
+              "withdrawalPlanDigest": {
+                "type": "null"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "review": {
+            "type": "object",
+            "properties": {
+              "status": {
+                "const": "reviewed-for-recruitment"
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "review": {
+            "type": "object",
+            "properties": {
+              "reference": {
+                "$ref": "common.schema.json#/$defs/text"
+              },
+              "consentDigest": {
+                "$ref": "common.schema.json#/$defs/digest"
+              },
+              "privacyPlanDigest": {
+                "$ref": "common.schema.json#/$defs/digest"
+              },
+              "compensationPlanDigest": {
+                "$ref": "common.schema.json#/$defs/digest"
+              },
+              "withdrawalPlanDigest": {
+                "$ref": "common.schema.json#/$defs/digest"
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "nullableDigest": {
+      "oneOf": [
+        {
+          "$ref": "common.schema.json#/$defs/digest"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

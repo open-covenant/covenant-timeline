@@ -68,7 +68,7 @@ test("root entrypoints use the canonical main-module guard", async () => {
   }
 
   assert.deepEqual(rawGuards, ["scripts/mcp-agent-pilot-lib.mjs"]);
-  assert.equal(guarded.length, 31);
+  assert.equal(guarded.length, 32);
 });
 
 async function javascriptFiles(directory) {

@@ -22,6 +22,9 @@ const schemaFiles = [
   "study-item.schema.json",
   "annotation.schema.json",
   "aggregate.schema.json",
+  "study-config.schema.json",
+  "participant-packet.schema.json",
+  "assignment-manifest.schema.json",
   "manifest.schema.json",
   "score.schema.json",
 ];

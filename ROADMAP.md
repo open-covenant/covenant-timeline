@@ -192,9 +192,16 @@ The [cross-scale temporal coordination research program](./docs/temporal-presenc
 defines that separate hypothesis and its prior-art search. The
 [v0 mechanics audit](./benchmarks/temporal-coordination/v0/README.md) now checks
 counterfactual generation, target isolation, scoring failures, restart
-equivalence, and the formative-label contract. It cannot support a model claim.
-The next gate is a reliable human-label study and a separately generated,
-frozen evidence benchmark—not a new model.
+equivalence, and claim-ineligible pilot contracts. It cannot support a
+human-benefit or model-effect claim.
+
+Rehearsal-only packet generation is audited first, including twin isolation.
+After recruitment review, separate cognitive and instrument pilots estimate
+comprehension, response coverage, participant burden, repeat completion,
+variance, and clustering. Only those pilot estimates may feed the deterministic
+simulation-based power analysis. The confirmatory design is then frozen and its
+targets collected before candidate-model work begins. No current v0 artifact
+freezes a sample size, reliability estimator, or model-effect threshold.
 
 The critical baselines are capacity-matched recurrent and continuous-time
 controllers with the same policy-layer access, state bandwidth, and gradient
@@ -215,8 +222,9 @@ Follow-on work is driven by observed needs:
 - pilot evidence determines calendar, civil-time, and operational features;
 - interoperability failures determine specification and conformance changes;
 - real upgrade experience determines migration tooling; and
-- the temporal-coordination benchmark determines whether model architecture
-  work is justified.
+- the temporal-coordination cognitive and instrument pilots determine whether
+  the construct and collection process are usable and estimable; only a later
+  frozen, powered, held-out benchmark can justify model-architecture work.
 
 No new protocol surface or governance layer is added until one of these needs
 requires it. Any future beta proposal must define its product claim, evidence

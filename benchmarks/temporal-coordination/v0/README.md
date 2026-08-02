@@ -108,10 +108,47 @@ Provider execution is deliberately absent from CI.
 
 The [formative protocol](./PROTOCOL.md) defines how later studies collect
 conditional distributions over acceptable plans and timing windows. Raw
-participant records are never committed. The repository contains only the
-study-item, annotation, and de-identified aggregate schemas plus an offline
-aggregator tested with synthetic temporary fixtures.
+participant records are never committed. The repository contains versioned
+contracts for private study configuration, staged participant packets,
+assignment manifests, canonical annotations, and aggregates without participant
+IDs or raw records. That omission is not de-identification: publishing an
+aggregate requires separate re-identification review and predeclared small-cell
+suppression rules.
 
-Version 0 remains mutable while the instrument is piloted. A frozen v1 can be
-created only after the protocol's reliability, privacy, power, and twin-integrity
-criteria pass and before candidate-model training begins.
+The packet materializer deterministically assigns source study items from an
+externally stored, distinct 32-byte seed that the operator must generate with an
+operating-system CSPRNG. The tool checks its length, commitment, and basic byte
+diversity; it cannot establish the seed's provenance. It gives each assignment
+separate context, open-action, and ratings artifacts, so a host can keep
+candidates hidden until open-action elicitation is complete. The v0 packet
+contract is English-only. Participant packets render durations and time-window
+boundaries exactly in human units and do not expose raw configuration or corpus
+digests. The private manifest records twin exposure, repeat identity, release
+windows, source mappings, and packet digests. It also records
+digests of repository source, schema, protocol, preregistration, package, and
+lockfile bytes read during materialization. Those digests describe the bytes
+the process observed; they do not prove the identity of executed code, schemas
+compiled by validators, the runtime, or the host environment.
+
+```sh
+pnpm temporal-coordination:study:materialize -- \
+  --config /private/study-config.json \
+  --items /private/study-items.jsonl \
+  --seed-file /private/study-seed \
+  --out /private/study-packets
+```
+
+Replace `--out` with `--verify` to rematerialize and byte-check an existing
+packet set from the same private inputs and pinned checkout.
+
+Inputs and outputs remain outside the checkout. The materializer is
+study-preparation infrastructure. Its output is claim-ineligible and is not
+participant evidence, a participant UI, or a submission system. A rehearsal
+configuration is not authorization to recruit participants, and the command
+cannot verify the quality of an external ethics or privacy decision.
+
+No human-label result has been collected, and no v1 sample size or reliability
+estimator is currently frozen. A v1 evidence benchmark requires external
+recruitment and privacy review, separate cognitive and instrument pilots, a
+deterministic simulation-based power analysis, and a frozen confirmatory design
+and collection. Candidate-model work begins only after that sequence completes.

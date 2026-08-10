@@ -49,7 +49,7 @@
     "@covenant-org/timeline": "workspace:*",
     "@temporalio/client": "1.21.1",
     "@temporalio/worker": "1.21.1",
-    "@temporalio/workflow": "1.21.1"
+    "@temporalio/workflow": "1.22.0"
   },
   "devDependencies": {
     "@temporalio/testing": "1.21.1",
